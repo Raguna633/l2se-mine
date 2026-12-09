@@ -24,12 +24,12 @@
 
 | Fase / Modul | Sisi abstrak | Sisi PostgreSQL | Sumber Belajar | Status |
 |---|---|---|---|---|
-| **1. Model data, integritas & akses** | Model relasional, *constraint*, integritas, *least privilege*, *blast radius* | `CREATE ROLE`, `GRANT`/`REVOKE`, owner vs superuser, trigger, `search_path` | Dokumentasi PostgreSQL bab *Database Roles* dan *Privileges*; Codd (1970) | [~] Berjalan sejak 2026-12-07 |
-| **2. Transaksi** | ACID, *isolation level*, anomali (*dirty read*, *lost update*, *write skew*) | `BEGIN/COMMIT`, `READ COMMITTED` vs `REPEATABLE READ` vs `SERIALIZABLE`, `SELECT ... FOR UPDATE` | Dokumentasi PostgreSQL bab *Concurrency Control*; Berenson dkk. (1995); DDIA bab transaksi | [ ] Belum |
+| **1. Model data, integritas & akses** | Model relasional, *constraint*, integritas, *least privilege*, *blast radius* | `CREATE ROLE`, `GRANT`/`REVOKE`, owner vs superuser, trigger, `search_path` | Dokumentasi PostgreSQL: *Database Roles* dan *Privileges* (sub-bagian *Data Definition*); Codd (1970) | [~] Berjalan sejak 2026-12-07 |
+| **2. Transaksi** | ACID, *isolation level*, anomali (*dirty read*, *lost update*, *write skew*) | `BEGIN/COMMIT`, `READ COMMITTED` vs `REPEATABLE READ` vs `SERIALIZABLE`, `SELECT ... FOR UPDATE` | Dokumentasi PostgreSQL: *Concurrency Control*; Berenson dkk. (1995); DDIA bab *Transactions* | [ ] Belum |
 | **3. Penyimpanan & MVCC** | Penyimpanan fisik data, kenapa `UPDATE` berarti menulis versi baru | *Heap page*, tuple, `xmin/xmax`, *dead tuples*, `VACUUM`, `pg_stat_*` | CMU 15-445 (storage, MVCC); Suzuki, *The Internals of PostgreSQL* | [ ] Belum |
-| **4. Indeks & query** | B-tree, biaya akses, selektivitas, *query planner* | `EXPLAIN (ANALYZE, BUFFERS)`, indeks komposit, *covering index*, paginasi keyset vs `OFFSET` | *Use The Index, Luke* (Winand); dokumentasi PostgreSQL bab *Indexes* dan *Performance Tips* | [ ] Belum |
-| **5. Siklus data & skala** | Partisi, retensi, arsip, backup, replikasi dasar | Partisi deklaratif, `DETACH PARTITION`, `pg_dump`/PITR, WAL archiving, *streaming replication* | Dokumentasi PostgreSQL bab *Table Partitioning*, *Backup and Restore*, *High Availability*; DDIA bab replikasi dan partisi | [ ] Belum |
-| **6. Internal PostgreSQL** | Arsitektur DBMS, *buffer pool*, *write-ahead logging*, pemulihan (*recovery*) | Proses dan memori PostgreSQL, WAL dan *checkpoint*, *planner/executor*, internal `VACUUM`, membaca kode sumber | Hellerstein dkk., *Architecture of a Database System*; Mohan dkk. (ARIES); Petrov, *Database Internals*; Suzuki; kode sumber PostgreSQL | [ ] Belum |
+| **4. Indeks & query** | B-tree, biaya akses, selektivitas, *query planner* | `EXPLAIN (ANALYZE, BUFFERS)`, indeks komposit, *covering index*, paginasi keyset vs `OFFSET` | *Use The Index, Luke* (Winand); dokumentasi PostgreSQL: *Indexes* dan *Performance Tips* (isi halaman EXPLAIN belum dibuka, cek sebelum dipakai) | [ ] Belum |
+| **5. Siklus data & skala** | Partisi, retensi, arsip, backup, replikasi dasar | Partisi deklaratif, `DETACH PARTITION`, `pg_dump`/PITR, WAL archiving, *streaming replication* | Dokumentasi PostgreSQL: *Table Partitioning* (sub-bagian *Data Definition*), *Backup and Restore*, *High Availability, Load Balancing, and Replication*; DDIA bab replikasi dan sharding | [ ] Belum |
+| **6. Internal PostgreSQL** | Arsitektur DBMS, *buffer pool*, *write-ahead logging*, pemulihan (*recovery*) | Proses dan memori PostgreSQL, WAL dan *checkpoint*, *planner/executor*, internal `VACUUM`, membaca kode sumber | Hellerstein dkk., *Architecture of a Database System*; Mohan dkk. (ARIES, sebagai pembanding: PostgreSQL memakai prinsip *write-ahead logging* tetapi bukan ARIES persis); Petrov, *Database Internals* (umum, bukan khusus PostgreSQL); Suzuki; kode sumber PostgreSQL | [ ] Belum |
 
 Urutan ini usulan awal dan boleh disesuaikan dengan kebutuhan pekerjaan lewat `"sesuaikan topik database"`.
 
@@ -37,18 +37,22 @@ Urutan ini usulan awal dan boleh disesuaikan dengan kebutuhan pekerjaan lewat `"
 
 ## 3. Sumber Rujukan Utama & Tokoh Kunci
 
-Verifikasi edisi, versi, dan tautan sebelum dikutip. Hanya sumber yang diketahui nyata yang dicantumkan.
+Terakhir diverifikasi lewat internet pada **2026-12-09** (rincian dan batasnya di [learning-log](notes/learning-log.md)). Tanda *belum terkonfirmasi* berarti belum bisa dibuktikan dari sumber primer.
 
-* **Dokumentasi resmi:** PostgreSQL (postgresql.org/docs). Acuan versi 16 (sesuai lingkungan praktik); periksa versi yang dipakai di lingkungan produksi.
+* **Dokumentasi resmi:** PostgreSQL (postgresql.org/docs). Versi terbaru saat ini 19 (rilis 19 November 2026). Versi 16 yang kita pakai sebagai acuan masih didukung sampai 9 November 2028; v17/v18 punya masa dukungan lebih panjang. Rujuk bab dengan **nama bab dan URL slug**, bukan nomor bab, karena nomor bergeser antarversi (mis. `ddl-partitioning.html`, `mvcc.html`). Periksa versi yang dipakai di lingkungan produksi.
 * **Buku:**
-  * Martin Kleppmann, *Designing Data-Intensive Applications* (edisi: verifikasi).
-  * Alex Petrov, *Database Internals* (O'Reilly).
-  * Markus Winand, *SQL Performance Explained* / situs *Use The Index, Luke*.
-* **Kuliah terbuka:** CMU 15-445/645 *Database Systems* (Andy Pavlo), tersedia daring. Dampingi dengan `"dampingi kuliah [judul/URL]"`; sesi dan tahun terbaru belum diverifikasi.
-* **Paper kunci:** E. F. Codd, *A Relational Model of Data for Large Shared Data Banks* (1970); Berenson dkk., *A Critique of ANSI SQL Isolation Levels* (1995); Mohan dkk., *ARIES* (1992); Hellerstein, Stonebraker, Hamilton, *Architecture of a Database System* (2007).
-* **Internal PostgreSQL:** Hironobu Suzuki, *The Internals of PostgreSQL* (daring); kode sumber PostgreSQL.
-* **Tokoh & komunitas untuk dijelajahi (`"jelajah frontier database"`):** Andy Pavlo (CMU), Martin Kleppmann, komunitas pengembang PostgreSQL.
-* **Tools / Lingkungan Praktik:** PostgreSQL 16 via Docker, `psql`, `EXPLAIN`, `pg_stat_*`, `pgx` (Go).
+  * Martin Kleppmann dan Chris Riccomini, *Designing Data-Intensive Applications*, edisi ke-2 (O'Reilly, 2026). Bulan terbit dan jumlah halaman belum konsisten antar sumber; nomor dan judul bab edisi 2 belum terkonfirmasi dari penerbit ("Partitioning" tampaknya berganti nama menjadi "Sharding"). Rujuk dengan nama bab.
+  * Alex Petrov, *Database Internals* (O'Reilly, 2019, edisi pertama). Umum (storage engine dan sistem terdistribusi), bukan khusus PostgreSQL.
+  * Markus Winand, *Use The Index, Luke* (edisi web gratis; diakses Des 2026), dari buku *SQL Performance Explained* (berbayar). Mencakup PostgreSQL, dites sampai versi 17.
+* **Kuliah terbuka:** CMU 15-445/645 *Database Systems* (15445.courses.cs.cmu.edu). Kuliah semester berjalan hanya untuk mahasiswa CMU; penonton luar diarahkan ke video YouTube **Fall 2025** (Andy Pavlo). Halaman Fall 2026 hanya mencantumkan Jignesh Patel. Isinya umum (bukan khusus PostgreSQL), tugasnya berbasis C++. Daftar playlist YouTube lain dan status 15-721 *belum terkonfirmasi*. Dampingi dengan `"dampingi kuliah [judul/URL]"`.
+* **Paper kunci (sitasi terkonfirmasi lewat Crossref; teks PDF belum dibaca oleh mentor):**
+  * E. F. Codd, *A Relational Model of Data for Large Shared Data Banks*, CACM 13(6), 377–387, 1970, DOI 10.1145/362384.362685.
+  * Berenson dkk., *A Critique of ANSI SQL Isolation Levels*, SIGMOD '95, hlm. 1–10, DOI 10.1145/223784.223785 (juga MSR-TR-95-51, PDF gratis di Microsoft Research).
+  * Mohan dkk., *ARIES*, ACM TODS 17(1), 94–162, 1992, DOI 10.1145/128765.128770.
+  * Hellerstein, Stonebraker, Hamilton, *Architecture of a Database System*, Foundations and Trends in Databases 1(2), 141–259, 2007, DOI 10.1561/1900000002.
+* **Internal PostgreSQL:** Hironobu Suzuki, *The Internals of PostgreSQL* (interdb.jp/pg), 12 bab, gratis dibaca daring dan aktif diperbarui. Lisensi bukan terbuka: gratis untuk pendidikan dan nonkomersial. Tidak ada bab khusus *checkpoint*/*recovery* (periksa di bab WAL dan PITR). Kode sumber: repositori resmi `git.postgresql.org` (GitHub hanya *mirror*); mulai dari Developer FAQ di wiki.postgresql.org dan berkas README di `src/backend` (mis. `README.HOT`).
+* **Tokoh & komunitas untuk dijelajahi (`"jelajah frontier database"`):** Andy Pavlo dan Jignesh Patel (CMU), Martin Kleppmann, komunitas pengembang PostgreSQL.
+* **Tools / Lingkungan Praktik:** PostgreSQL (acuan v16, ulangi eksperimen penting di v17/v18 atau terbaru) via Docker, `psql`, `EXPLAIN`, `pg_stat_*`, `pgx` (Go).
 
 ---
 
