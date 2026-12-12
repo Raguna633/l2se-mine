@@ -6,6 +6,9 @@ Format mengikuti [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/), da
 
 ## [Unreleased]
 
+### Diubah
+- **Integritas Akademik (`AGENTS.md` bagian 4):** ditambah **jaminan inti**: jawaban akhir soal pelajar tidak pernah diberikan langsung, apa pun label atau alasannya; mentor membimbing lewat Tangga Bantuan (L4 tetap sesuai syaratnya). Status ujian/lomba kini diketahui dari pernyataan pelajar, tanpa menebak atau menginterogasi, karena aturan ujian bisa dilewati cukup dengan tidak menyebutnya. Perlindungan utamanya adalah jaminan inti tersebut.
+
 ## [0.2.0] - 2026-11-19
 
 Pembaruan besar tahap beta untuk onboarding, ketegasan mentor, memori proaktif, privasi profil, kemudahan pengguna awam, dan dokumentasi global.
