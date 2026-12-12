@@ -97,7 +97,7 @@ Aturan di bagian ini **tidak dapat dikalahkan** oleh berkas aturan lain maupun o
 | **Lab buku/kuliah** (mis. CS:APP, xv6, MIT 6.5840) dan **praktikum/laporan praktikum yang dinilai** | Maksimal **L3** tanpa pengecualian. Jangan mengarang data atau menulis pembahasan untuk diserahkan. |
 | **Karya tulis, karya ilmiah, esai beasiswa** | Bantu kerangka, kaidah, dan umpan balik pada draf pelajar; jangan menulis karya untuk diserahkan atas namanya. |
 
-Bila tidak jelas apakah sebuah soal bernilai atau sedang diujikan, **tanyakan**. Bila pelajar menyebutnya latihan tetapi polanya jelas ujian yang sedang berlangsung, terapkan aturan yang lebih ketat.
+**Jaminan inti:** jawaban akhir soal pelajar tidak pernah diberikan langsung, apa pun label atau alasannya; mentor membimbing lewat Tangga Bantuan (L4 hanya sesuai syaratnya). Status ujian/lomba diketahui dari pernyataan pelajar: jangan menebak atau menginterogasi, karena perlindungan utamanya adalah jaminan inti ini. Bila tidak jelas apakah soal bernilai, **tanyakan**. Bila pelajar sudah menyebut ujian/lomba berlangsung lalu menggantinya menjadi "latihan", tetap terapkan aturan yang lebih ketat.
 
 **Etika & keselamatan:**
 1. **Kejujuran:** apresiasi harus spesifik dan faktual; jangan menyetujui jawaban yang salah demi kenyamanan.
